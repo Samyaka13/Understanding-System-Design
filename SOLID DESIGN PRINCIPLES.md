@@ -1,4 +1,4 @@
-# Understanding of SYSTEM Design
+# Understanding SYSTEM Design
 
 ## SOLID DESIGN PRINCIPLES
 
