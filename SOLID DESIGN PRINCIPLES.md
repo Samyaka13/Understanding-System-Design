@@ -98,7 +98,7 @@ void main(String[] args) {
 
 The above example is for Strategy design pattern that eventually helps us to achieve open close principle 
 
-- ### S → Liskov Substitution Principle(LSP):
+- ### L → Liskov Substitution Principle(LSP):
  It states that a subclass should be able to replace its parent class without changing the correctness of the program.
 
 #### An eg that does not follows the Liskov Substitution Principle is:
@@ -133,3 +133,73 @@ class Bicycle extends Vehicle {
    //THis is the example of Liskov Susbstitution Principle being followed 
    ```
 **A subclass should follow the contract laid off by the parent class in order to  follow this principle**
+
+- ### I → Interface Segregation Principle
+
+Clients should not be forced to depend on methods they donot use or we can see say classes should not be implemented with the methods that are not required by them
+
+#### An violation of this method is 
+```java
+interface worker{
+    void work();
+    void Eat();
+    void sleep();
+}
+
+class Humans implements worker{
+    void work(){
+        System.out.println("Human is working");
+    }
+    void eat(){
+        System.out.println("Human is eating");
+    }
+    void sleeping(){
+        System.out.println("Human is sleeping");
+    }
+}
+
+class Robot implements worker{
+    void work(){
+        System.out.println("Robot is working");
+    }
+    void eat(){
+        throw new UnsupportedOperationException();
+    }
+    void sleeping(){
+        throw new UnsupportedOperationException();
+    }
+}
+```
+Here the Robot class depends on the methods that are not required by it 
+
+#### A better design would be
+```java
+interface Eatable{
+    void eat();
+}
+interface Workable{
+    void work();
+}
+interface Sleepable{
+    void sleep();
+}
+class Human implements Eatable, Workable,Sleepable{
+    void work(){
+        System.out.println("Human is working");
+    }
+    void eat(){
+        System.out.println("Human is eating");
+    }
+    void sleeping(){
+        System.out.println("Human is sleeping");
+    }
+}
+class Robots implements Workable{
+    void work(){
+        System.out.println("Human is working");
+    }
+}
+```
+- **Donot confuse it with SRP, SRP (Single responsibility deals with classes and in order to change a class there should be a single reason wheere as this one works with interface**
+- SRP -> DEALS WITH CLASSES 
+- ISP -> DEALS WITH INTERFACES
