@@ -203,3 +203,48 @@ class Robots implements Workable{
 - **Donot confuse it with SRP, SRP (Single responsibility deals with classes and in order to change a class there should be a single reason wheere as this one works with interface**
 - SRP -> DEALS WITH CLASSES 
 - ISP -> DEALS WITH INTERFACES
+
+- ### D → Dependency Inversion Principle
+It states that high level modules should not depend on low level modules. They both should depend on abstraction.
+Abstraction should not depend on details, details should depend upon abstraction 
+
+#### A bad design would be 
+
+```java
+
+class UpiPayment{
+    void payment(){
+        System.out.println("Paid using UPI");
+    } 
+}
+class PaymentService {
+    UpiPayment pay = new UpiPayment();
+    public void executePayment(){
+        pay.payment();
+    }
+}
+```
+
+Now as above we can see the dependency of higher module(Payment Service) is on the lower module (UPI payment) hence it violated dependency inversion principle
+
+#### A better design will be
+
+```java
+interface PaymentMethod {
+    void pay();
+}
+
+class UpiPayment implements PaymentMethod {
+    @java.lang.Override
+    public void pay() {
+        System.out.println("Payment done using UPI");
+    }
+}
+class PaymentService{
+    PaymentMethod payment = new UpiPayment();
+    public void execute(){
+        payment.pay();
+    }
+}
+```
+Here both the higher module and the lower module are depending upon abstraction  
