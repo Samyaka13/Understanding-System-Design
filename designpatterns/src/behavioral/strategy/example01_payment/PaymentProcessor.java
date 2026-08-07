@@ -1,7 +1,7 @@
 package behavioral.strategy.example01_payment;
 
 public class PaymentProcessor {
-    PaymentMethod payment ;
+   private final PaymentMethod payment ;
     PaymentProcessor(PaymentMethod payment){
         this.payment = payment;
     }
