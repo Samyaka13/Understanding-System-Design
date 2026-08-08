@@ -1,4 +1,10 @@
 package creational.Factory.example02_database_connection;
 
-public class DataBaseFactory {
+ abstract class DataBaseFactory {
+    protected abstract Database connection();
+
+    public void success(String id){
+        Database db = connection();
+        db.connect(id);
+    }
 }
