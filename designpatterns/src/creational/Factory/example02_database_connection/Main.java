@@ -5,6 +5,6 @@ public class Main {
         DataBaseFactory db1 = new MySqlFactory();
         DataBaseFactory db2 = new PostgreSqlFactory();
         db1.success("3456");
-        db2.success("343454");
+        db2.success("34345");
     }
 }
