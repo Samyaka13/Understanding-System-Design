@@ -7,3 +7,57 @@
 | **Behavioral** | How objects communicate and distribute responsibilities | Strategy, Observer, Command, State, Template Method             |
 
 
+# Important points about singleton design pattern
+
+```java
+public class DatabaseConnectionPool {
+    
+    // Notice the new 'volatile' keyword here! (I will explain this below)
+    private static volatile DatabaseConnectionPool instance;
+
+    private DatabaseConnectionPool() {
+        System.out.println("Establishing 10 heavy database connections...");
+    }
+
+    public static DatabaseConnectionPool getInstance() {
+        // Check 1: We check WITHOUT locking. 
+        // 99.9% of the time, this is false, and threads skip the lock entirely!
+        if (instance == null) {
+            
+            // If it is null, we finally acquire the lock
+            synchronized (DatabaseConnectionPool.class) {
+                
+                // Check 2: We check AGAIN inside the lock. 
+                // Why? Because Thread B might have been waiting right here 
+                // while Thread A was creating the object.
+                if (instance == null) {
+                    instance = new DatabaseConnectionPool();
+                }
+            }
+        }
+        return instance;
+    }
+}
+```
+
+### Complete Explanation of the above code
+
+#### What is Instance ? 
+- It is a  reference variable that can point to DataBAseConnectionPool Object
+- This new DatabaseConnectionPool() creates a new object in the memory
+
+#### What does the constructor do?
+- Whenever you do new DatabaseConnectionPool() it executes the constructor 
+- Roughly below is the flow :
+1. Allocate memory for DatabaseConnectionPool
+2. Initialize the object
+3. Execute constructor
+4. Get reference to that object
+5. Store that reference in instance
+
+#### Why is the instance static ?
+- This shows there is a single instance variable associated with the class, rather than one variable for every object of the class.
+
+// Look at this chat link for entire proper explanation
+https://chatgpt.com/c/6a7b3f76-e360-83ee-b27a-47e9492c9e35
+
