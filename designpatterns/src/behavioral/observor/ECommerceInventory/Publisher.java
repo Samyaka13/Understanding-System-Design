@@ -1,4 +1,4 @@
-package behavioral.observor;
+package behavioral.observor.ECommerceInventory;
 
 public interface Publisher {
     void addSubscriber(Subscriber s);

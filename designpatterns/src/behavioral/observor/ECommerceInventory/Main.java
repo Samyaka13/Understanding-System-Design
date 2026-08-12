@@ -1,4 +1,4 @@
-package behavioral.observor;
+package behavioral.observor.ECommerceInventory;
 
 public class Main {
     static void main(String[] args) {

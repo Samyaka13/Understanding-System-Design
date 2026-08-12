@@ -1,4 +1,4 @@
-package behavioral.observor;
+package behavioral.observor.ECommerceInventory;
 
 import java.util.ArrayList;
 import java.util.List;
