@@ -61,3 +61,13 @@ public class DatabaseConnectionPool {
 // Look at this chat link for entire proper explanation
 https://chatgpt.com/c/6a7b3f76-e360-83ee-b27a-47e9492c9e35
 
+# Observer Design pattern
+- The observer design pattern changes the system from Push to Pull model
+- It makes server to push the update to the clients as the update occurs instead of clients continuosly asking for updates 
+
+### There are two components of observer design pattern
+
+1. Subject(Publisher) : The server. It holds the details about the valuable data and is subject to everyone's attention
+2. Observer(Subscriber) : It observes the subject and wait for the updates
+3. They collectively are called as Pub/Sub
+
