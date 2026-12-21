@@ -11,5 +11,7 @@ public class Main {
         mySofa = f2.getSofa();
         myChair = f2.getChair();
         mySofa.infoOfSofa();
+        Table myTable = f1.getTable();
+        myTable.infoOfTable();
     }
 }

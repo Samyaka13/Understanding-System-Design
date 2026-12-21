@@ -10,4 +10,11 @@ public class VictorianFurnitureFactory implements FurnitureFactory{
     public Sofa getSofa() {
         return new VicotrianSofa();
     }
+
+    @Override
+    public Table getTable() {
+        return null;
+    }
+
+
 }

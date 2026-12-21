@@ -2,7 +2,7 @@ package behavioral.strategy.example01_payment;
 
 public class Main {
     static void main(String[] args) {
-        PaymentMethod pay1 = new UpiPayment();
+        PaymentMethod pay1 = new UpiPayment(23);
         PaymentMethod pay2 = new CardPayment();
         PaymentMethod pay3 = new CashPayment();
 

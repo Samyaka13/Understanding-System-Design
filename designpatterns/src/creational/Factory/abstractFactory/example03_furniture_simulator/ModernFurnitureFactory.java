@@ -10,4 +10,9 @@ public class ModernFurnitureFactory implements FurnitureFactory {
     public Chair getChair() {
         return new ModernChair();
     }
+
+    @Override
+    public Table getTable(){
+        return new ModernTable();
+    }
 }

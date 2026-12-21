@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class IphoneInventory implements Publisher{
-    private List<Subscriber> users;
+    private final List<Subscriber> users;
     private boolean isStockAvailable;
 
     IphoneInventory(){
@@ -23,8 +23,13 @@ public class IphoneInventory implements Publisher{
     @Override
     public void notifySubscribers() {
         for(Subscriber s : users){
-            s.getNotified("IPhone",isStockAvailable);
+            s.getNotified(this);
         }
+    }
+
+    @Override
+    public boolean isStockAvailable(){
+        return this.isStockAvailable;
     }
 
     public void setStockAvailable(boolean isStockAvailable){
